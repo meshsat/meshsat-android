@@ -12,6 +12,7 @@
 ![Android 8.0+](https://img.shields.io/badge/android-8.0%2B-3DDC84)
 
 [Download](https://github.com/meshsat/meshsat-android/releases/latest) ·
+[F-Droid](https://f-droid.org/packages/net.meshsat.android/) ·
 [Docs](https://docs.meshsat.net/android/) ·
 [MeshSat node](https://docs.meshsat.net/node/) ·
 [What works](#what-works-and-what-does-not) ·
@@ -52,7 +53,11 @@ It also works with any plain Meshtastic radio, for the mesh only.
 
 ## Install
 
-The app comes in two editions. The **full app**, SMS included, is what the releases here and F-Droid carry. The **Google Play edition** is the same app without SMS, because Google Play does not allow SMS in an app that is not the phone's SMS app; it is [on Google Play](https://play.google.com/store/apps/details?id=net.meshsat.android) and nowhere else. Both are `net.meshsat.android`, but Play signs its edition with its own key, so a Play install and a GitHub or F-Droid install cannot update each other: to switch, uninstall one and install the other, and provision with the Hub again.
+The app comes in two editions. The **full app**, SMS included, is [on F-Droid](https://f-droid.org/packages/net.meshsat.android/) and in the releases here. The **Google Play edition** is the same app without SMS, because Google Play does not allow SMS in an app that is not the phone's SMS app; it is [on Google Play](https://play.google.com/store/apps/details?id=net.meshsat.android) and nowhere else. Both are `net.meshsat.android`, but Play signs its edition with its own key, so a Play install and a GitHub or F-Droid install cannot update each other: to switch, uninstall one and install the other, and provision with the Hub again.
+
+**From F-Droid:** search for MeshSat in the F-Droid app, or open the [listing](https://f-droid.org/packages/net.meshsat.android/). F-Droid builds the app from this source, checks that its build matches ours byte for byte, and ships it with our own signature, so the F-Droid and GitHub APKs are the same files and update each other. F-Droid picks up a new release by itself, some days after it appears here. The listing marks the app "Tethered network" because the online map takes its tiles from OpenStreetMap's server; an imported map file and the built-in world map work without it.
+
+**From GitHub:**
 
 1. Download the APK for your phone from the [latest release](https://github.com/meshsat/meshsat-android/releases/latest). There is one per processor: take **arm64-v8a** unless you know otherwise, since nearly every phone since 2016 is that. **armeabi-v7a** is for older 32-bit phones, **x86** and **x86_64** for emulators, and **universal** works on all of them. A per-processor download is about 47 MB, the universal one about 67 MB. Settings > About phone, or an app like Droid Hardware Info, tells you which one a phone is.
 2. Let your browser or file manager install unknown apps. Android asks the first time.
@@ -157,7 +162,7 @@ It is Kotlin 2.1 and Jetpack Compose, with Room for storage, ONNX Runtime for th
 
 ## Release signing
 
-Releases are built and signed in CI, with the signing key held in OpenBao, and published on the Releases page. To check an APK before you install it:
+Releases are built and signed in CI, with the signing key held in OpenBao, and published on the Releases page. F-Droid's APKs carry the same signature: F-Droid rebuilds each release from source and publishes it only when its build matches ours. To check an APK before you install it:
 
 ```bash
 apksigner verify --print-certs meshsat-android-2.19.0-arm64-v8a-1172.apk
@@ -171,7 +176,7 @@ Signer #1 certificate SHA-256 digest: 8ca78b6c33bd9796bb05f40fec2a0ab801e0297e75
 Signer #1 certificate SHA-1 digest:   9040570a7bf4d33890bf82ad85a7debf24fa57ab
 ```
 
-All releases use the same key, so a new version installs over the old one. The one exception is the 2.9.0 rename described under [Install](#install). Debug builds are signed with the Android debug key. The Google Play edition is signed by Play with a different key, so it neither updates nor is updated by these releases.
+All releases use the same key, so a new version installs over the old one, whether it comes from here or from F-Droid. The one exception is the 2.9.0 rename described under [Install](#install). Debug builds are signed with the Android debug key. The Google Play edition is signed by Play with a different key, so it neither updates nor is updated by these releases.
 
 ## Troubleshooting
 
