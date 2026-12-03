@@ -17,6 +17,11 @@ promise SMS three times.
 - `scripts/publish-play-listing.py` replaces the listing's phone screenshots with the files in
   that folder. It is run by hand, never by CI: a listing change is a submission to Google's
   review. `--dry-run` shows what the listing holds and changes nothing.
+- The texts reach Play only when someone sends them: CI uploads AABs, the script above uploads
+  screenshots, nothing uploads `title.txt`, `short_description.txt` or `full_description.txt`.
+  After changing one, read the live listing through the Publisher API, compare it with this
+  folder, then send the text in an edit (`listings/en-US`, validate, commit) and read it back.
+  Play still held the September description until 3 Dec 2026.
 - Release notes come from `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`, which
   `scripts/bump-version.sh` writes; the Play upload job passes that directory.
 
